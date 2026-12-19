@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER LEARNING - Dasar-Dasar Komputer dan Jaringan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberbg: '#050a14',
+            cybercard: '#0a1628',
+            cyberline: '#16325c',
+            neonblue: '#00d4ff',
+            neoncyan: '#00ffcc'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dark: #050a14;
+      --bg-panel: #0a1628;
+      --neon-blue: #00d4ff;
+      --neon-cyan: #00ffcc;
+    }
+    html, body {
+      background-color: var(--bg-dark);
+      color: #e6f4ff;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .cyber-grid {
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .glow-border {
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.08);
+    }
+    .glow-border:hover {
+      border-color: rgba(0, 255, 204, 0.6);
+      box-shadow: 0 0 22px rgba(0, 255, 204, 0.16);
+    }
+    .glow-text {
+      text-shadow: 0 0 12px rgba(0, 212, 255, 0.65), 0 0 24px rgba(0, 255, 204, 0.25);
+    }
+    .btn-cyber {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 204, 0.15));
+      border: 1px solid rgba(0, 212, 255, 0.55);
+      transition: all 0.2s ease;
+    }
+    .btn-cyber:hover {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.35), rgba(0, 255, 204, 0.28));
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4ff, #00ffcc);
+      color: #03101f;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+      transform: translateY(-1px);
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 212, 255, 0.22), rgba(0, 255, 204, 0.06));
+      border-left: 3px solid #00ffcc;
+      color: #00ffcc;
+    }
+    @keyframes pulseLine {
+      0%, 100% { stroke-dashoffset: 0; opacity: 0.7; }
+      50% { stroke-dashoffset: -40; opacity: 1; }
+    }
+    .animate-circuit {
+      stroke-dasharray: 10 6;
+      animation: pulseLine 3s linear infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050a14; }
+    ::-webkit-scrollbar-thumb { background: #16325c; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00d4ff; }
+    /* Print styling for Hasil Belajar & Sertifikat */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print, aside, header, #splashScreen, #toastBox { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+      .print-card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 2px solid #0f172a !important;
+        box-shadow: none !important;
+      }
+      .print-card * { color: #111827 !important; text-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl border border-neoncyan/60 bg-[#081529]/95 px-4 py-3 text-sm text-white shadow-xl backdrop-blur"></div>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN PEMBUKA (SPLASH / LANDING OVERLAY)                -->
+  <!-- ========================================================= -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#040812] p-4 cyber-grid overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl border border-neonblue/40 bg-[#0a1628]/90 p-6 sm:p-10 shadow-2xl backdrop-blur-md text-center">
+      <!-- Animated Motherboard & Network SVG -->
+      <div class="mx-auto mb-6 w-full max-w-md animate-float">
+        <svg viewBox="0 0 420 170" class="w-full h-auto">
+          <defs>
+            <linearGradient id="cpuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#00ffcc" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <!-- Circuit lines -->
+          <path d="M20 85 H125 M295 85 H400 M210 15 V45 M210 125 V155" stroke="#00d4ff" stroke-width="2" class="animate-circuit" fill="none"/>
+          <path d="M60 35 H110 L140 65 M360 35 H310 L280 65 M60 135 H110 L140 105 M360 135 H310 L280 105" stroke="#00ffcc" stroke-width="1.8" class="animate-circuit" fill="none"/>
+          <!-- Motherboard outer -->
+          <rect x="125" y="40" width="170" height="90" rx="14" fill="#071224" stroke="#00d4ff" stroke-width="2.2"/>
+          <!-- CPU center -->
+          <rect x="172" y="57" width="76" height="56" rx="8" fill="url(#cpuGrad)" stroke="#00ffcc" stroke-width="2"/>
+          <text x="210" y="89" text-anchor="middle" fill="#e6f4ff" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">CPU</text>
+          <!-- RAM slots -->
+          <rect x="140" y="55" width="12" height="60" rx="3" fill="#0e2a4d" stroke="#00d4ff"/>
+          <rect x="268" y="55" width="12" height="60" rx="3" fill="#0e2a4d" stroke="#00d4ff"/>
+          <!-- Nodes -->
+          <circle cx="60" cy="35" r="9" fill="#071224" stroke="#00ffcc" stroke-width="2"/>
+          <circle cx="360" cy="35" r="9" fill="#071224" stroke="#00ffcc" stroke-width="2"/>
+          <circle cx="60" cy="135" r="9" fill="#071224" stroke="#00ffcc" stroke-width="2"/>
+          <circle cx="360" cy="135" r="9" fill="#071224" stroke="#00ffcc" stroke-width="2"/>
+          <circle cx="20" cy="85" r="7" fill="#00d4ff"/>
+          <circle cx="400" cy="85" r="7" fill="#00d4ff"/>
+        </svg>
+      </div>
+
+      <p class="inline-block rounded-full border border-neoncyan/40 bg-neoncyan/10 px-4 py-1 text-xs font-semibold tracking-widest text-neoncyan uppercase mb-4">
+        Kurikulum Merdeka • Fase E • Kelas X SMK
+      </p>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider text-white glow-text">
+        CYBER LEARNING
+      </h1>
+      <p class="mt-2 text-sm sm:text-lg font-semibold tracking-wide text-neonblue">
+        MEDIA PEMBELAJARAN INTERAKTIF INFORMATIKA
+      </p>
+      <p class="mt-1 text-xs sm:text-sm text-slate-300">
+        Dasar-Dasar Komputer dan Jaringan
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+          <p class="text-slate-400">Sekolah</p>
+          <p class="font-semibold text-white">SMK PERINTIS ADILUHUR</p>
+        </div>
+        <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+          <p class="text-slate-400">Guru Pengampu</p>
+          <p class="font-semibold text-neoncyan">AGUS MUHLISIN</p>
+        </div>
+        <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+          <p class="text-slate-400">Sasaran</p>
+          <p class="font-semibold text-white">KELAS X SMK – FASE E</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="btnStartLearning" class="btn-primary w-full sm:w-auto rounded-xl px-8 py-3.5 text-sm sm:text-base tracking-wide">
+          🚀 MULAI BELAJAR
+        </button>
+        <button id="btnSplashSound" class="btn-cyber w-full sm:w-auto rounded-xl px-6 py-3.5 text-sm sm:text-base font-semibold text-neoncyan">
+          🔊 AKTIFKAN SUARA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LAYOUT UTAMA APLIKASI                                     -->
+  <!-- ========================================================= -->
+  <div id="appShell" class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/70 hidden lg:hidden"></div>
+
+    <!-- Sidebar (11 Menu) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col border-r border-cyberline bg-[#071121]/95 backdrop-blur-md">
+      <div class="p-4 border-b border-cyberline flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-bold text-neonblue tracking-wider">CYBER LEARNING</h2>
+          <p class="text-[11px] text-slate-400">SMK Perintis Adiluhur • X / E</p>
+        </div>
+        <button id="btnCloseSidebar" class="lg:hidden rounded-lg border border-cyberline p-2 text-slate-300 hover:text-white" aria-label="Tutup Menu">✕</button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm" id="sidebarNav">
+        <!-- Diisi oleh JS agar rapi -->
+      </nav>
+
+      <div class="p-3 border-t border-cyberline text-xs text-slate-400 space-y-2">
+        <div class="flex items-center justify-between">
+          <span>Status Suara</span>
+          <button id="btnSidebarVoiceToggle" class="rounded-lg border border-neoncyan/40 bg-neoncyan/10 px-2.5 py-1 text-[11px] font-semibold text-neoncyan">
+            Nonaktif
+          </button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>Progres Modul</span>
+          <span id="sidebarProgressText" class="font-semibold text-neonblue">0 / 12</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-neonblue to-neoncyan transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-cyberline bg-[#060f1d]/90 px-4 py-3 backdrop-blur-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btnOpenSidebar" class="lg:hidden rounded-xl border border-neonblue/40 bg-neonblue/10 px-3 py-2 text-neonblue font-bold" aria-label="Buka Menu">☰</button>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="font-display text-sm sm:text-lg font-bold text-white truncate">Beranda</h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">Informatika Kelas X – Fase E • Guru: Agus Muhlisin</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnGlobalSound" class="btn-cyber rounded-xl px-3 py-2 text-xs font-semibold text-neoncyan flex items-center gap-1.5">
+            <span id="globalSoundIcon">🔇</span>
+            <span class="hidden sm:inline" id="globalSoundLabel">Aktifkan Suara</span>
+          </button>
+          <button id="btnShowSplash" class="rounded-xl border border-cyberline bg-[#0a1628] px-3 py-2 text-xs text-slate-300 hover:text-white">
+            Pembuka
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <main id="mainContent" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <!-- Rendered dynamically by JS -->
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================
+    const STORAGE_KEY = 'cyber_learning_smk_pa_v1';
+
+    const defaultState = {
+      studentName: 'Peserta Didik',
+      studentClass: 'X SMK',
+      soundEnabled: false,
+      speechRate: 1,
+      activeSection: 'beranda',
+      activeModuleId: 1,
+      completedModules: [],
+      quizScore: null,
+      quizCorrect: 0,
+      quizWrong: 0,
+      evalScore: null,
+      evalCorrect: 0,
+      evalWrong: 0,
+      videoUrl: ''
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      updateSidebarMeta();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================
+    // WEB SPEECH API (NARASI BAHASA INDONESIA)
+    // =========================================================
+    let speechSupported = 'speechSynthesis' in window;
+    let currentUtterance = null;
+    let indonesianVoice = null;
+
+    function detectIndonesianVoice() {
+      if (!speechSupported) return;
+      const voices = window.speechSynthesis.getVoices();
+      indonesianVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id')) || null;
+    }
+    if (speechSupported) {
+      detectIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = detectIndonesianVoice;
+    }
+
+    function stopSpeech() {
+      if (speechSupported) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!speechSupported) {
+        showToast('Maaf, browser Anda tidak mendukung Web Speech API (Text-to-Speech).');
+        return;
+      }
+      if (!state.soundEnabled) {
+        state.soundEnabled = true;
+        saveState();
+        updateSoundButtons();
+      }
+      stopSpeech();
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.lang = 'id-ID';
+      if (indonesianVoice) currentUtterance.voice = indonesianVoice;
+      currentUtterance.rate = Number(state.speechRate) || 1;
+      currentUtterance.onend = () => showToast('Narasi selesai dibacakan.');
+      currentUtterance.onerror = () => showToast('Gagal memutar suara. Pastikan browser mendukung suara id-ID.');
+      window.speechSynthesis.speak(currentUtterance);
+      showToast(indonesianVoice ? 'Membacakan materi (Bahasa Indonesia)...' : 'Suara id-ID tidak ditemukan, menggunakan suara default browser.');
+    }
+
+    function pauseSpeech() {
+      if (speechSupported && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        showToast('Narasi dijeda.');
+      }
+    }
+
+    function resumeSpeech() {
+      if (speechSupported && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        showToast('Narasi dilanjutkan.');
+      }
+    }
+
+    function toggleGlobalSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (!state.soundEnabled) stopSpeech();
+      saveState();
+      updateSoundButtons();
+      showToast(state.soundEnabled ? 'Suara narasi diaktifkan.' : 'Suara narasi dimatikan.');
+    }
+
+    function updateSoundButtons() {
+      const icon = document.getElementById('globalSoundIcon');
+      const label = document.getElementById('globalSoundLabel');
+      const sideBtn = document.getElementById('btnSidebarVoiceToggle');
+      if (state.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Suara Aktif';
+        sideBtn.textContent = 'Aktif';
+        sideBtn.className = 'rounded-lg border border-neoncyan/60 bg-neoncyan/20 px-2.5 py-1 text-[11px] font-semibold text-neoncyan';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Aktifkan Suara';
+        sideBtn.textContent = 'Nonaktif';
+        sideBtn.className = 'rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-300';
+      }
+    }
+
+    // =========================================================
+    // NAVIGASI 11 MENU
+    // =========================================================
+    const menuItems = [
+      { id: 'beranda', label: 'Beranda', icon: '🏠' },
+      { id: 'petunjuk', label: 'Petunjuk Penggunaan', icon: '📖' },
+      { id: 'tujuan', label: 'Tujuan Pembelajaran', icon: '🎯' },
+      { id: 'peta', label: 'Peta Konsep', icon: '🗺️' },
+      { id: 'materi', label: 'Materi Pembelajaran', icon: '📚' },
+      { id: 'video', label: 'Video Pembelajaran', icon: '🎬' },
+      { id: 'simulasi', label: 'Simulasi Interaktif', icon: '🧪' },
+      { id: 'kuis', label: 'Kuis Interaktif (20)', icon: '❓' },
+      { id: 'evaluasi', label: 'Evaluasi Akhir (30)', icon: '📝' },
+      { id: 'hasil', label: 'Hasil Belajar', icon: '🏆' },
+      { id: 'profil', label: 'Profil Guru', icon: '👨‍🏫' }
+    ];
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = menuItems.map(item => `
+        <button data-nav="${item.id}" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-slate-200 hover:bg-neonblue/10 hover:text-neonblue transition ${state.activeSection === item.id ? 'active' : ''}">
+          <span class="text-base">${item.icon}</span>
+          <span class="font-medium truncate">${item.label}</span>
+        </button>
+      `).join('');
+
+      nav.querySelectorAll('button[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigateTo(btn.getAttribute('data-nav'));
+          closeMobileSidebar();
+        });
+      });
+      updateSidebarMeta();
+    }
+
+    function updateSidebarMeta() {
+      const count = state.completedModules.length;
+      const pct = Math.round((count / 12) * 100);
+      const txt = document.getElementById('sidebarProgressText');
+      const bar = document.getElementById('sidebarProgressBar');
+      if (txt) txt.textContent = `${count} / 12`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    function navigateTo(sectionId) {
+      stopSpeech();
+      state.activeSection = sectionId;
+      saveState();
+      renderSidebar();
+      const found = menuItems.find(m => m.id === sectionId);
+      document.getElementById('headerTitle').textContent = found ? found.label : 'CYBER LEARNING';
+      renderSection(sectionId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // DATA 12 MODUL PEMBELAJARAN
+    // =========================================================
+    function getModuleSvg(type) {
+      if (type === 'hardware') {
+        return `<svg viewBox="0 0 600 180" class="w-full h-auto rounded-xl border border-cyberline bg-[#06101f]">
+          <rect x="20" y="20" width="560" height="140" rx="12" fill="#091830" stroke="#00d4ff" stroke-width="2"/>
+          <g fill="#0e2a4d" stroke="#00ffcc" stroke-width="1.5">
+            <rect x="45" y="45" width="90" height="90" rx="8"/>
+            <rect x="155" y="45" width="35" height="90" rx="5"/>
+            <rect x="200" y="45" width="35" height="90" rx="5"/>
+            <rect x="260" y="45" width="120" height="45" rx="6"/>
+            <rect x="260" y="100" width="120" height="35" rx="6"/>
+            <rect x="405" y="45" width="150" height="90" rx="8"/>
+          </g>
+          <g fill="#e6f4ff" font-size="11" font-weight="600" text-anchor="middle">
+            <text x="90" y="94">CPU / Socket</text>
+            <text x="172" y="94" transform="rotate(-90 172 94)">RAM</text>
+            <text x="217" y="94" transform="rotate(-90 217 94)">RAM</text>
+            <text x="320" y="72">VGA / PCIe</text>
+            <text x="320" y="122">Chipset & ROM</text>
+            <text x="480" y="84">SSD / HDD</text>
+            <text x="480" y="102" fill="#00ffcc" font-size="10">&amp; Power Supply</text>
+          </g>
+        </svg>`;
+      }
+      if (type === 'topo') {
+        return `<svg viewBox="0 0 600 180" class="w-full h-auto rounded-xl border border-cyberline bg-[#06101f]">
+          <line x1="300" y1="90" x2="120" y2="45" stroke="#00d4ff" stroke-width="2" class="animate-circuit"/>
+          <line x1="300" y1="90" x2="120" y2="135" stroke="#00d4ff" stroke-width="2" class="animate-circuit"/>
+          <line x1="300" y1="90" x2="480" y2="45" stroke="#00d4ff" stroke-width="2" class="animate-circuit"/>
+          <line x1="300" y1="90" x2="480" y2="135" stroke="#00d4ff" stroke-width="2" class="animate-circuit"/>
+          <circle cx="300" cy="90" r="26" fill="#0e2a4d" stroke="#00ffcc" stroke-width="2.5"/>
+          <text x="300" y="94" text-anchor="middle" fill="#00ffcc" font-size="11" font-weight="700">SWITCH</text>
+          <g fill="#091830" stroke="#00d4ff" stroke-width="2">
+            <rect x="75" y="25" width="90" height="40" rx="8"/>
+            <rect x="75" y="115" width="90" height="40" rx="8"/>
+            <rect x="435" y="25" width="90" height="40" rx="8"/>
+            <rect x="435" y="115" width="90" height="40" rx="8"/>
+          </g>
+          <g fill="#e6f4ff" font-size="11" text-anchor="middle" font-weight="600">
+            <text x="120" y="49">PC 1</text>
+            <text x="120" y="139">PC 2</text>
+            <text x="480" y="49">PC 3</text>
+            <text x="480" y="139">PC 4 / Server</text>
+          </g>
+        </svg>`;
+      }
+      if (type === 'ip') {
+        return `<svg viewBox="0 0 600 150" class="w-full h-auto rounded-xl border border-cyberline bg-[#06101f]">
+          <rect x="25" y="35" width="125" height="75" rx="10" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+          <rect x="235" y="35" width="130" height="75" rx="10" fill="#0e2a4d" stroke="#00ffcc" stroke-width="2"/>
+          <rect x="450" y="35" width="125" height="75" rx="10" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+          <line x1="150" y1="72" x2="235" y2="72" stroke="#00ffcc" stroke-width="2.5" class="animate-circuit"/>
+          <line x1="365" y1="72" x2="450" y2="72" stroke="#00d4ff" stroke-width="2.5" class="animate-circuit"/>
+          <g text-anchor="middle" fill="#e6f4ff" font-size="11">
+            <text x="87" y="65" font-weight="700">PC Klien</text>
+            <text x="87" y="84" fill="#00ffcc">192.168.1.10</text>
+            <text x="300" y="65" font-weight="700">Gateway Router</text>
+            <text x="300" y="84" fill="#00ffcc">192.168.1.1</text>
+            <text x="512" y="65" font-weight="700">Internet / DNS</text>
+            <text x="512" y="84" fill="#00d4ff">8.8.8.8</text>
+          </g>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 600 150" class="w-full h-auto rounded-xl border border-cyberline bg-[#06101f]">
+        <rect x="40" y="35" width="130" height="80" rx="12" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+        <rect x="235" y="35" width="130" height="80" rx="12" fill="#0e2a4d" stroke="#00ffcc" stroke-width="2"/>
+        <rect x="430" y="35" width="130" height="80" rx="12" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+        <path d="M170 75 H235 M365 75 H430" stroke="#00ffcc" stroke-width="2.5" class="animate-circuit"/>
+        <g text-anchor="middle" fill="#e6f4ff" font-size="12" font-weight="700">
+          <text x="105" y="72">INPUT</text>
+          <text x="105" y="92" font-size="10" fill="#94a3b8" font-weight="400">Keyboard • Mouse</text>
+          <text x="300" y="72" fill="#00ffcc">PROCESS</text>
+          <text x="300" y="92" font-size="10" fill="#94a3b8" font-weight="400">CPU • RAM</text>
+          <text x="495" y="72">OUTPUT</text>
+          <text x="495" y="92" font-size="10" fill="#94a3b8" font-weight="400">Monitor • Printer</text>
+        </g>
+      </svg>`;
+    }
+
+    const modules = [
+      {
+        id: 1,
+        title: 'Pengenalan Komputer',
+        svgType: 'ipo',
+        goal: 'Peserta didik memahami pengertian, sejarah perkembangan, fungsi, jenis, dan cara kerja dasar komputer.',
+        content: [
+          'Pengertian Komputer: Komputer adalah perangkat elektronik yang dapat menerima data (input), mengolah data (process), menyimpan data (storage), dan menghasilkan informasi (output) secara cepat dan akurat.',
+          'Sejarah Perkembangan: Generasi 1 (tabung vakum), Generasi 2 (transistor), Generasi 3 (IC/Integrated Circuit), Generasi 4 (mikroprosesor), dan Generasi 5 (kecerdasan buatan/AI dan komputasi modern).',
+          'Fungsi Utama: Mengolah data menjadi informasi, menyimpan arsip digital, mempercepat pekerjaan, serta sarana komunikasi dan hiburan.',
+          'Jenis-Jenis Komputer: Superkomputer, Mainframe, Minikomputer, Workstation, Desktop PC, Laptop, Tablet, dan Smartphone.',
+          'Cara Kerja Komputer: Mengikuti siklus IPOS yaitu Input → Process → Output → Storage.'
+        ],
+        example: 'Di sekolah, saat mengetik nilai di spreadsheet, keyboard memberi input, CPU mengolah rumus rata-rata, monitor menampilkan hasil, dan SSD menyimpan file.',
+        summary: 'Komputer adalah alat pengolah data modern yang bekerja melalui siklus Input, Process, Output, dan Storage.',
+        reflection: 'Sebutkan 3 jenis komputer yang paling sering kamu temui di lingkungan SMK Perintis Adiluhur dan jelaskan fungsinya!'
+      },
+      {
+        id: 2,
+        title: 'Hardware, Software, dan Brainware',
+        svgType: 'ipo',
+        goal: 'Peserta didik mampu membedakan hardware, software, dan brainware serta menjelaskan hubungan ketiganya.',
+        content: [
+          'Hardware (Perangkat Keras): Komponen fisik komputer yang dapat dilihat dan disentuh, seperti motherboard, monitor, keyboard, dan RAM.',
+          'Software (Perangkat Lunak): Kumpulan instruksi atau program yang mengatur kerja hardware, seperti Windows, Linux, browser, dan Microsoft Office.',
+          'Brainware (Pengguna): Manusia yang mengoperasikan, merawat, atau mengembangkan sistem komputer, seperti siswa, teknisi, programmer, dan administrator jaringan.',
+          'Hubungan Ketiganya: Ketiga elemen ini saling bergantung. Tanpa software, hardware tidak bisa bekerja; tanpa brainware, komputer tidak memiliki tujuan penggunaan.'
+        ],
+        example: 'Ketika guru mengajar menggunakan laptop (hardware) dengan membuka presentasi PowerPoint (software), guru tersebut berperan sebagai brainware.',
+        summary: 'Sistem komputer hanya berjalan optimal jika hardware, software, dan brainware bekerja sama.',
+        reflection: 'Apa yang terjadi jika sebuah komputer memiliki hardware canggih tetapi tidak memiliki sistem operasi?'
+      },
+      {
+        id: 3,
+        title: 'Komponen Utama Komputer',
+        svgType: 'hardware',
+        goal: 'Peserta didik mengenali 10 komponen utama di dalam komputer beserta fungsinya.',
+        content: [
+          'Motherboard: Papan sirkuit utama tempat semua komponen komputer terhubung.',
+          'Processor (CPU): Otak komputer yang menjalankan seluruh instruksi dan perhitungan logika.',
+          'RAM (Random Access Memory): Memori kerja sementara yang mempercepat akses program aktif.',
+          'ROM (Read Only Memory): Memori permanen penyimpan instruksi dasar seperti BIOS/UEFI.',
+          'Hard Disk (HDD) & SSD: Media penyimpanan data permanen; SSD jauh lebih cepat daripada HDD.',
+          'Power Supply (PSU): Mengubah arus listrik AC menjadi DC dan menyalurkannya ke seluruh komponen.',
+          'VGA Card (GPU): Mengolah tampilan grafis ke monitor.',
+          'Heatsink & Kipas: Menjaga suhu prosesor tetap dingin agar tidak overheat.',
+          'Casing Komputer: Melindungi komponen internal dari debu, benturan, dan membantu sirkulasi udara.'
+        ],
+        example: 'Saat meng-upgrade PC lambat agar cepat membuka aplikasi, teknisi biasanya mengganti HDD ke SSD dan menambah kapasitas RAM.',
+        summary: 'Setiap komponen internal memiliki peran khusus yang saling mendukung performa komputer.',
+        reflection: 'Mengapa heatsink dan kipas sangat penting bagi sebuah processor?'
+      },
+      {
+        id: 4,
+        title: 'Perangkat Input, Process, Output, dan Storage',
+        svgType: 'ipo',
+        goal: 'Peserta didik mampu mengelompokkan perangkat komputer berdasarkan fungsinya (IPOS).',
+        content: [
+          'Perangkat Input: Keyboard (mengetik), Mouse (menunjuk/klik), dan Scanner (memindai dokumen fisik menjadi digital).',
+          'Perangkat Process: CPU (Central Processing Unit) yang memproses seluruh data dan perintah.',
+          'Perangkat Output: Monitor (tampilan visual), Printer (hasil cetak kertas), dan Speaker (suara/audio).',
+          'Perangkat Storage: Flashdisk (portabel), Hard Disk (kapasitas besar), dan SSD (kecepatan baca/tulis tinggi).'
+        ],
+        example: 'Memindai KTP dengan scanner (input), diolah oleh CPU (process), dicetak melalui printer (output), lalu disimpan di flashdisk (storage).',
+        summary: 'Mengelompokkan perangkat ke dalam Input, Process, Output, dan Storage memudahkan kita memahami alur data.',
+        reflection: 'Berikan contoh lain perangkat input dan output yang biasa digunakan dalam dunia multimedia!'
+      },
+      {
+        id: 5,
+        title: 'Software dan Sistem Operasi',
+        svgType: 'ipo',
+        goal: 'Peserta didik memahami perbedaan software sistem dan software aplikasi serta contohnya.',
+        content: [
+          'Software Sistem: Perangkat lunak dasar yang mengelola hardware dan menjadi landasan aplikasi lain, terutama Sistem Operasi.',
+          'Contoh Sistem Operasi: Microsoft Windows (populer di perkantoran dan gaming) dan Linux (open-source, kuat untuk server dan keamanan).',
+          'Software Aplikasi: Program untuk kebutuhan spesifik pengguna.',
+          'Contoh Software Aplikasi: Microsoft Office (dokumen, angka, presentasi), Browser (Chrome/Firefox untuk internet), dan Antivirus (perlindungan dari malware).'
+        ],
+        example: 'Di lab komputer SMK, siswa menggunakan Windows/Linux sebagai OS, lalu membuka browser untuk mengakses Cyber Learning.',
+        summary: 'Sistem operasi adalah fondasi utama agar seluruh aplikasi dapat berjalan di atas hardware.',
+        reflection: 'Apa kelebihan utama sistem operasi Linux dibandingkan Windows untuk kebutuhan server?'
+      },
+      {
+        id: 6,
+        title: 'Pengenalan Jaringan Komputer',
+        svgType: 'topo',
+        goal: 'Peserta didik memahami konsep jaringan komputer, manfaat, jenis jaringan berdasarkan area, serta internet dan intranet.',
+        content: [
+          'Pengertian: Jaringan komputer adalah dua atau lebih komputer yang saling terhubung untuk bertukar data dan berbagi sumber daya.',
+          'Manfaat: Berbagi file dengan cepat, berbagi printer, akses internet bersama, dan mempermudah komunikasi.',
+          'LAN (Local Area Network): Jaringan area lokal seperti ruang lab komputer atau satu gedung sekolah.',
+          'MAN (Metropolitan Area Network): Jaringan yang menghubungkan antar gedung dalam satu kota.',
+          'WAN (Wide Area Network): Jaringan berskala luas antar kota, negara, hingga benua.',
+          'Internet vs Intranet: Internet bersifat publik global, sedangkan Intranet bersifat privat di dalam organisasi tertentu.'
+        ],
+        example: 'Seluruh komputer di Lab Informatika SMK Perintis Adiluhur yang terhubung ke satu switch membentuk jaringan LAN.',
+        summary: 'Jaringan komputer memungkinkan kolaborasi dan berbagi sumber daya secara efisien dari skala lokal hingga global.',
+        reflection: 'Sebutkan perbedaan paling jelas antara jaringan Intranet sekolah dan Internet!'
+      },
+      {
+        id: 7,
+        title: 'Topologi Jaringan',
+        svgType: 'topo',
+        goal: 'Peserta didik mengenali bentuk dan karakteristik topologi Bus, Star, Ring, Mesh, dan Tree.',
+        content: [
+          'Topologi Bus: Semua perangkat terhubung pada satu kabel utama (backbone). Hemat kabel, tetapi jika kabel utama putus seluruh jaringan terganggu.',
+          'Topologi Star: Semua perangkat terhubung ke perangkat pusat (switch/hub). Paling populer di sekolah karena mudah dikelola.',
+          'Topologi Ring: Perangkat terhubung membentuk lingkaran tertutup; data mengalir satu arah.',
+          'Topologi Mesh: Setiap perangkat terhubung langsung ke banyak perangkat lain. Sangat andal tetapi mahal kabel.',
+          'Topologi Tree: Kombinasi beberapa topologi Star yang disusun secara hierarkis seperti pohon.'
+        ],
+        example: 'Hampir semua laboratorium komputer SMK modern menggunakan topologi Star karena jika satu kabel PC rusak, PC lain tetap normal.',
+        summary: 'Pemilihan topologi jaringan bergantung pada kebutuhan keandalan, kemudahan perawatan, dan anggaran kabel.',
+        reflection: 'Topologi mana yang paling cocok untuk lab komputer berjumlah 30 PC? Jelaskan alasanmu!'
+      },
+      {
+        id: 8,
+        title: 'Perangkat Jaringan Komputer',
+        svgType: 'topo',
+        goal: 'Peserta didik memahami fungsi perangkat keras utama pembentuk jaringan komputer.',
+        content: [
+          'Router: Menghubungkan jaringan yang berbeda (misalnya LAN ke Internet) dan menentukan rute paket data.',
+          'Switch: Menghubungkan banyak komputer dalam satu LAN secara cerdas berdasarkan MAC address.',
+          'Hub: Mirip switch tetapi meneruskan data ke semua port (broadcast), lebih lambat dan rawan tabrakan data.',
+          'Modem: Mengubah sinyal dari penyedia layanan internet (ISP) agar dapat digunakan jaringan lokal.',
+          'Access Point: Memancarkan sinyal Wi-Fi agar laptop dan HP bisa terhubung tanpa kabel.',
+          'NIC (Network Interface Card): Kartu jaringan pada komputer untuk memasang kabel LAN atau Wi-Fi.',
+          'Kabel UTP & Konektor RJ45: Media transmisi kabel tembaga pasangan berpilin beserta ujung konektornya.'
+        ],
+        example: 'Di rumah atau sekolah, modem menerima sinyal dari ISP, router membagikan IP dan jalur internet, lalu access point menyebarkan Wi-Fi.',
+        summary: 'Perangkat jaringan bekerja sama untuk memastikan data sampai ke tujuan dengan cepat dan tepat.',
+        reflection: 'Apa perbedaan utama antara Switch dan Hub saat meneruskan data?'
+      },
+      {
+        id: 9,
+        title: 'IP Address dan Internet',
+        svgType: 'ip',
+        goal: 'Peserta didik memahami konsep IPv4, Subnet Mask, Default Gateway, DNS, DHCP, dan pengujian ping.',
+        content: [
+          'IP Address: Alamat unik setiap perangkat di jaringan. Contoh IPv4: 192.168.1.10 (terdiri dari 4 oktet angka 0–255).',
+          'Subnet Mask: Menentukan bagian network dan host dari sebuah IP Address (contoh umum: 255.255.255.0).',
+          'Default Gateway: Alamat IP router yang menjadi pintu keluar menuju jaringan lain atau internet.',
+          'DNS (Domain Name System): Menerjemahkan nama domain (seperti google.com) menjadi alamat IP.',
+          'DHCP: Layanan yang memberikan IP Address secara otomatis kepada perangkat klien.',
+          'Perintah Ping: Perintah pada Command Prompt/Terminal untuk menguji apakah dua perangkat saling terhubung (contoh: ping 192.168.1.1).'
+        ],
+        example: 'Saat HP tersambung ke Wi-Fi sekolah dan langsung bisa browsing, itu berkat DHCP yang memberi IP otomatis dan DNS yang menerjemahkan alamat web.',
+        summary: 'IP Address, Subnet Mask, Gateway, dan DNS adalah empat komponen kunci agar perangkat bisa terhubung ke internet.',
+        reflection: 'Mengapa kita lebih mudah mengetik nama website dibandingkan menghafal angka IP Address?'
+      },
+      {
+        id: 10,
+        title: 'Praktik Dasar Komputer dan Jaringan',
+        svgType: 'hardware',
+        goal: 'Peserta didik memahami langkah praktis dasar perakitan RAM, kabel straight T568B, dan koneksi jaringan sederhana.',
+        content: [
+          'Memasang RAM: Matikan PC & cabut listrik, buka pengunci slot RAM, sejajarkan lekukan pin, tekan merata hingga berbunyi "klik".',
+          'Susunan Kabel Straight (T568B): 1. Putih-Oranye, 2. Oranye, 3. Putih-Hijau, 4. Biru, 5. Putih-Biru, 6. Hijau, 7. Putih-Cokelat, 8. Cokelat.',
+          'Menghubungkan PC ke Switch & Router: Pasang kabel UTP dari NIC komputer ke port switch, lalu hubungkan port uplink switch ke port LAN router.',
+          'Konfigurasi IP Sederhana: Atur IP PC (misal 192.168.1.10), Subnet Mask (255.255.255.0), Gateway (192.168.1.1), lalu uji dengan perintah ping.'
+        ],
+        example: 'Kabel straight digunakan untuk menghubungkan perangkat berbeda seperti PC ke Switch atau Switch ke Router.',
+        summary: 'Ketelitian urutan warna kabel dan pemasangan komponen mencegah kerusakan perangkat dan kegagalan koneksi.',
+        reflection: 'Sebutkan urutan warna kabel straight T568B dari pin 1 sampai pin 8!'
+      },
+      {
+        id: 11,
+        title: 'Keselamatan Kerja dan Keamanan Digital',
+        svgType: 'ip',
+        goal: 'Peserta didik menerapkan K3 laboratorium komputer serta menjaga keamanan akun dan etika digital.',
+        content: [
+          'Keselamatan Kerja (K3): Duduk dengan postur tegak, atur jarak pandang monitor 50–70 cm, dan istirahatkan mata secara berkala.',
+          'Listrik Aman: Hindari kabel terkelupas, gunakan stabilizer/UPS, dan pastikan tangan kering saat menyentuh stopkontak.',
+          'Pencegahan Kerusakan: Matikan komputer melalui prosedur Shut Down, hindari makan/minum di dekat keyboard.',
+          'Keamanan Password: Gunakan kombinasi huruf besar, kecil, angka, dan simbol minimal 8–12 karakter serta aktifkan verifikasi 2 langkah.',
+          'Virus & Malware: Jangan sembarangan mengunduh file mencurigakan, perbarui antivirus, dan waspadai tautan phishing.',
+          'Etika Internet (Netiket): Berkomunikasi sopan, tidak menyebarkan hoaks, dan menghargai privasi orang lain.'
+        ],
+        example: 'Mengganti password standar Wi-Fi dan tidak mengklik tautan hadiah palsu merupakan langkah nyata keamanan digital.',
+        summary: 'Teknisi hebat tidak hanya mahir merakit komputer, tetapi juga disiplin dalam K3 dan keamanan siber.',
+        reflection: 'Bagaimana ciri-ciri password yang kuat menurut materi yang baru kamu pelajari?'
+      },
+      {
+        id: 12,
+        title: 'Peluang Karier Komputer dan Jaringan',
+        svgType: 'topo',
+        goal: 'Peserta didik mengenal prospek karier dan peluang wirausaha di bidang komputer dan jaringan.',
+        content: [
+          'Teknisi Komputer: Menangani perakitan, perawatan, perbaikan hardware, dan instalasi software.',
+          'Teknisi Jaringan: Melakukan instalasi kabel LAN, pemasangan Wi-Fi, dan troubleshooting koneksi.',
+          'Network Administrator: Mengelola, mengamankan, dan mengoptimalkan seluruh infrastruktur jaringan perusahaan.',
+          'IT Support: Membantu pengguna menyelesaikan masalah teknis komputer sehari-hari.',
+          'System Administrator: Mengelola server, database dasar, hak akses pengguna, dan pencadangan data.',
+          'Wirausaha Bidang IT: Membuka jasa servis laptop/PC, instalasi CCTV, penyedia jasa jaringan lokal, atau toko aksesoris komputer.'
+        ],
+        example: 'Lulusan SMK dapat memulai karier sebagai IT Support atau membuka jasa servis komputer dan pemasangan Wi-Fi di lingkungan sekitar.',
+        summary: 'Keahlian dasar komputer dan jaringan membuka banyak pintu karier di industri maupun wirausaha mandiri.',
+        reflection: 'Bidang karier mana yang paling menarik minatmu dan keterampilan apa yang perlu kamu latih mulai sekarang?'
+      }
+    ];
+
+    // =========================================================
+    // RENDERER SETIAP MENU
+    // =========================================================
+    function renderSection(id) {
+      const container = document.getElementById('mainContent');
+      switch (id) {
+        case 'beranda': return renderBeranda(container);
+        case 'petunjuk': return renderPetunjuk(container);
+        case 'tujuan': return renderTujuan(container);
+        case 'peta': return renderPetaKonsep(container);
+        case 'materi': return renderMateri(container);
+        case 'video': return renderVideo(container);
+        case 'simulasi': return renderSimulasi(container);
+        case 'kuis': return renderKuis(container);
+        case 'evaluasi': return renderEvaluasi(container);
+        case 'hasil': return renderHasil(container);
+        case 'profil': return renderProfil(container);
+        default: return renderBeranda(container);
+      }
+    }
+
+    // 1. BERANDA
+    function renderBeranda(el) {
+      const done = state.completedModules.length;
+      const pct = Math.round((done / 12) * 100);
+      el.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div class="rounded-2xl glow-border bg-gradient-to-br from-[#0a1c36] to-[#06101f] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+              <span class="inline-block rounded-full border border-neoncyan/40 bg-neoncyan/10 px-3 py-1 text-xs font-semibold text-neoncyan">
+                Selamat Datang, ${state.studentName}
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white glow-text">
+                CYBER LEARNING
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+                Media Pembelajaran Interaktif Informatika Kelas X SMK (Fase E) – Dasar-Dasar Komputer dan Jaringan. Pelajari 12 modul lengkap dengan suara narasi, simulasi virtual, kuis, dan evaluasi akhir.
+              </p>
+              <div class="pt-3 flex flex-wrap justify-center md:justify-start gap-3">
+                <button onclick="navigateTo('materi')" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Mulai Materi</button>
+                <button onclick="navigateTo('simulasi')" class="btn-cyber rounded-xl px-5 py-2.5 text-sm text-neoncyan font-semibold">Buka Simulasi</button>
+              </div>
+            </div>
+            <div class="w-40 h-40 shrink-0 rounded-full border-4 border-neonblue/30 bg-[#050d1a] flex flex-col items-center justify-center shadow-[0_0_25px_rgba(0,212,255,0.2)]">
+              <span class="font-display text-3xl font-bold text-neoncyan">${pct}%</span>
+              <span class="text-xs text-slate-400 mt-1">Ketuntasan Modul</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl glow-border bg-cybercard p-5">
+              <p class="text-xs text-slate-400">Modul Selesai</p>
+              <p class="font-display text-2xl font-bold text-neonblue mt-1">${done} / 12</p>
+            </div>
+            <div class="rounded-2xl glow-border bg-cybercard p-5">
+              <p class="text-xs text-slate-400">Nilai Kuis (20 Soal)</p>
+              <p class="font-display text-2xl font-bold text-neoncyan mt-1">${state.quizScore !== null ? state.quizScore : '-'}</p>
+            </div>
+            <div class="rounded-2xl glow-border bg-cybercard p-5">
+              <p class="text-xs text-slate-400">Nilai Evaluasi (30 Soal)</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">${state.evalScore !== null ? state.evalScore : '-'}</p>
+            </div>
+            <div class="rounded-2xl glow-border bg-cybercard p-5">
+              <p class="text-xs text-slate-400">Suara Narasi</p>
+              <p class="font-display text-xl font-bold mt-1 ${state.soundEnabled ? 'text-neoncyan' : 'text-slate-400'}">${state.soundEnabled ? 'AKTIF' : 'NONAKTIF'}</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-white mb-3">Akses Cepat Pembelajaran</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              ${[
+                { id: 'peta', icon: '🗺️', t: 'Peta Konsep' },
+                { id: 'materi', icon: '📚', t: '12 Modul Materi' },
+                { id: 'video', icon: '🎬', t: 'Video Pembelajaran' },
+                { id: 'simulasi', icon: '🧪', t: '5 Simulasi Virtual' },
+                { id: 'kuis', icon: '❓', t: 'Kuis Interaktif' },
+                { id: 'evaluasi', icon: '📝', t: 'Evaluasi Akhir' },
+                { id: 'hasil', icon: '🏆', t: 'Hasil & Sertifikat' },
+                { id: 'profil', icon: '👨‍🏫', t: 'Profil Guru' }
+              ].map(c => `
+                <button onclick="navigateTo('${c.id}')" class="rounded-xl glow-border bg-cybercard p-4 text-left hover:bg-[#0e223d] transition">
+                  <div class="text-2xl mb-2">${c.icon}</div>
+                  <div class="text-sm font-semibold text-white">${c.t}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. PETUNJUK PENGGUNAAN
+    function renderPetunjuk(el) {
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-neonblue">Petunjuk Penggunaan MPI</h2>
+          <p class="text-slate-300 text-sm">Ikuti langkah-langkah berikut agar kegiatan belajar di CYBER LEARNING berjalan maksimal:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            ${[
+              ['1. Navigasi Menu', 'Gunakan panel menu di sisi kiri (atau tombol ☰ pada HP) untuk berpindah antar halaman seperti Materi, Simulasi, Kuis, dan Evaluasi.'],
+              ['2. Pelajari 12 Modul', 'Baca setiap modul secara berurutan. Klik tombol "Tandai Selesai" di akhir modul untuk mencatat progres belajar Anda.'],
+              ['3. Gunakan Fitur Suara', 'Klik tombol "Dengarkan Materi" untuk mendengarkan narasi Bahasa Indonesia melalui Web Speech API. Atur kecepatan suara sesuai kebutuhan.'],
+              ['4. Coba 5 Simulasi', 'Latih pemahamanmu dengan mengklik komponen PC, merakit komputer virtual, mengamati topologi, membangun LAN, dan mengatur IP Address.'],
+              ['5. Kerjakan Kuis & Evaluasi', 'Uji kemampuan melalui 20 soal Kuis Interaktif (dengan pembahasan langsung) dan 30 soal Evaluasi Akhir untuk mendapatkan nilai kategori.'],
+              ['6. Simpan & Cetak Hasil', 'Buka menu Hasil Belajar untuk memasukkan Nama dan Kelas, lalu cetak laporan hasil belajar atau Sertifikat Digital.']
+            ].map(([t, d]) => `
+              <div class="rounded-xl border border-cyberline bg-[#06101f] p-4">
+                <h3 class="font-bold text-neoncyan mb-1">${t}</h3>
+                <p class="text-slate-300 leading-relaxed">${d}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. TUJUAN PEMBELAJARAN
+    function renderTujuan(el) {
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-5">
+          <div class="inline-block rounded-full border border-neonblue/40 bg-neonblue/10 px-3 py-1 text-xs font-semibold text-neonblue">Kurikulum Merdeka • Fase E</div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Tujuan Pembelajaran Informatika Kelas X</h2>
+          <p class="text-sm text-slate-300">Setelah mengikuti seluruh rangkaian pembelajaran pada CYBER LEARNING, peserta didik diharapkan mampu:</p>
+          <ul class="space-y-3 text-sm text-slate-200">
+            ${[
+              'Menjelaskan pengertian, sejarah perkembangan, jenis, fungsi, dan cara kerja komputer (siklus IPOS).',
+              'Membedakan peran hardware, software, dan brainware serta mengenali komponen utama di dalam komputer.',
+              'Mengelompokkan perangkat input, process, output, dan storage serta sistem operasi dan aplikasi.',
+              'Menjelaskan konsep jaringan komputer (LAN, MAN, WAN, internet, intranet) dan berbagai topologi jaringan.',
+              'Mengidentifikasi perangkat jaringan komputer serta konfigurasi dasar IP Address (IPv4, subnet mask, gateway, DNS, DHCP, ping).',
+              'Menerapkan prosedur keselamatan kerja (K3), keamanan digital, dan etika berinternet serta mengenali peluang karier bidang komputer dan jaringan.'
+            ].map((item, i) => `
+              <li class="flex gap-3 rounded-xl border border-cyberline bg-[#06101f] p-3.5">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neoncyan/20 text-xs font-bold text-neoncyan">${i + 1}</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // 4. PETA KONSEP (SVG INTERAKTIF 12 MODUL)
+    function renderPetaKonsep(el) {
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-neonblue">Peta Konsep (12 Modul Terpadu)</h2>
+          <p class="text-sm text-slate-300">Klik salah satu kotak modul pada diagram di bawah ini untuk langsung membuka materinya.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            ${modules.map(m => {
+              const done = state.completedModules.includes(m.id);
+              return `
+                <button onclick="state.activeModuleId=${m.id}; navigateTo('materi')" class="rounded-xl border ${done ? 'border-neoncyan/70 bg-neoncyan/10' : 'border-neonblue/35 bg-[#06101f]'} p-4 text-left hover:border-neoncyan transition">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold text-neonblue">MODUL ${m.id}</span>
+                    <span class="text-xs">${done ? '✅' : '➡️'}</span>
+                  </div>
+                  <div class="text-sm font-semibold text-white leading-snug">${m.title}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="mt-4 rounded-xl border border-cyberline bg-[#06101f] p-4">
+            <svg viewBox="0 0 800 90" class="w-full h-auto">
+              <line x1="80" y1="45" x2="720" y2="45" stroke="#00d4ff" stroke-width="3" class="animate-circuit"/>
+              <circle cx="80" cy="45" r="22" fill="#0e2a4d" stroke="#00ffcc" stroke-width="2"/>
+              <circle cx="290" cy="45" r="22" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+              <circle cx="500" cy="45" r="22" fill="#0e2a4d" stroke="#00d4ff" stroke-width="2"/>
+              <circle cx="720" cy="45" r="22" fill="#0e2a4d" stroke="#00ffcc" stroke-width="2"/>
+              <g text-anchor="middle" fill="#e6f4ff" font-size="11" font-weight="700">
+                <text x="80" y="49">M1–M3</text>
+                <text x="290" y="49">M4–M6</text>
+                <text x="500" y="49">M7–M9</text>
+                <text x="720" y="49">M10–M12</text>
+                <text x="80" y="82" font-size="10" fill="#94a3b8" font-weight="400">Dasar PC</text>
+                <text x="290" y="82" font-size="10" fill="#94a3b8" font-weight="400">OS & LAN</text>
+                <text x="500" y="82" font-size="10" fill="#94a3b8" font-weight="400">Topologi & IP</text>
+                <text x="720" y="82" font-size="10" fill="#94a3b8" font-weight="400">Praktik & Karier</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. MATERI PEMBELAJARAN (12 MODUL + NARASI)
+    function renderMateri(el) {
+      const m = modules.find(x => x.id === state.activeModuleId) || modules[0];
+      const isDone = state.completedModules.includes(m.id);
+
+      const narrationText = `Modul ${m.id}: ${m.title}. Tujuan pembelajaran: ${m.goal}. ${m.content.join(' ')} Contoh penerapan: ${m.example}. Rangkuman: ${m.summary}`;
+
+      el.innerHTML = `
+        <div class="fade-in space-y-5">
+          <!-- Selector Modul -->
+          <div class="flex flex-wrap gap-2">
+            ${modules.map(item => `
+              <button onclick="state.activeModuleId=${item.id}; stopSpeech(); renderMateri(document.getElementById('mainContent'));" class="rounded-lg px-3 py-1.5 text-xs font-semibold border transition ${item.id === m.id ? 'bg-neonblue text-[#03101f] border-neonblue' : state.completedModules.includes(item.id) ? 'border-neoncyan/60 bg-neoncyan/10 text-neoncyan' : 'border-cyberline bg-cybercard text-slate-300 hover:text-white'}">
+                M${item.id}${state.completedModules.includes(item.id) ? ' ✓' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="rounded-2xl glow-border bg-cybercard p-5 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyberline pb-4">
+              <div>
+                <p class="text-xs font-bold text-neoncyan tracking-wider uppercase">Modul ${m.id} dari 12</p>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">${m.title}</h2>
+              </div>
+              <button id="btnToggleModuleDone" class="rounded-xl px-4 py-2 text-xs font-bold border transition ${isDone ? 'border-neoncyan bg-neoncyan/20 text-neoncyan' : 'border-neonblue/50 bg-neonblue/10 text-neonblue'}">
+                ${isDone ? '✅ Sudah Selesai' : '☐ Tandai Selesai'}
+              </button>
+            </div>
+
+            <!-- Kontrol Suara / Narasi -->
+            <div class="rounded-xl border border-neonblue/30 bg-[#06101f] p-4 flex flex-wrap items-center gap-2.5">
+              <button id="btnListenModule" class="btn-primary rounded-lg px-4 py-2 text-xs">🔊 Dengarkan Materi</button>
+              <button onclick="resumeSpeech()" class="btn-cyber rounded-lg px-3 py-2 text-xs text-white">▶ Play</button>
+              <button onclick="pauseSpeech()" class="btn-cyber rounded-lg px-3 py-2 text-xs text-white">⏸ Pause</button>
+              <button onclick="stopSpeech()" class="rounded-lg border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-xs text-rose-300 hover:bg-rose-500/25">⏹ Stop</button>
+              <div class="flex items-center gap-2 ml-auto text-xs text-slate-300">
+                <label for="speechRateSelect">Kecepatan:</label>
+                <select id="speechRateSelect" class="rounded-lg border border-cyberline bg-[#0a1628] px-2 py-1 text-white">
+                  ${[0.5, 0.75, 1, 1.25, 1.5, 2].map(r => `<option value="${r}" ${Number(state.speechRate) === r ? 'selected' : ''}>${r}x</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Tujuan -->
+            <div class="rounded-xl border border-neoncyan/30 bg-neoncyan/5 p-4 text-sm">
+              <h3 class="font-bold text-neoncyan mb-1">🎯 Tujuan Pembelajaran</h3>
+              <p class="text-slate-200">${m.goal}</p>
+            </div>
+
+            <!-- Ilustrasi SVG -->
+            <div>
+              ${getModuleSvg(m.svgType)}
+            </div>
+
+            <!-- Materi Lengkap -->
+            <div class="space-y-3">
+              <h3 class="font-bold text-white text-base">📖 Penjelasan Materi</h3>
+              ${m.content.map(p => `<p class="text-sm sm:text-base text-slate-200 leading-relaxed rounded-xl border border-cyberline/70 bg-[#06101f] p-3.5">${p}</p>`).join('')}
+            </div>
+
+            <!-- Contoh & Rangkuman -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="rounded-xl border border-neonblue/30 bg-neonblue/5 p-4">
+                <h3 class="font-bold text-neonblue mb-1">💡 Contoh Penerapan Nyata</h3>
+                <p class="text-slate-200 leading-relaxed">${m.example}</p>
+              </div>
+              <div class="rounded-xl border border-neoncyan/30 bg-neoncyan/5 p-4">
+                <h3 class="font-bold text-neoncyan mb-1">📌 Rangkuman</h3>
+                <p class="text-slate-200 leading-relaxed">${m.summary}</p>
+              </div>
+            </div>
+
+            <!-- Refleksi -->
+            <div class="rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-sm">
+              <h3 class="font-bold text-amber-300 mb-1">🤔 Pertanyaan Refleksi</h3>
+              <p class="text-slate-200">${m.reflection}</p>
+            </div>
+
+            <!-- Navigasi Modul -->
+            <div class="flex items-center justify-between pt-4 border-t border-cyberline">
+              <button ${m.id <= 1 ? 'disabled' : ''} onclick="state.activeModuleId=${m.id - 1}; stopSpeech(); renderMateri(document.getElementById('mainContent'));" class="btn-cyber rounded-xl px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40">
+                ← Kembali
+              </button>
+              <button ${m.id >= 12 ? 'disabled' : ''} onclick="state.activeModuleId=${m.id + 1}; stopSpeech(); renderMateri(document.getElementById('mainContent'));" class="btn-primary rounded-xl px-5 py-2.5 text-sm disabled:opacity-40">
+                Lanjut →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnListenModule').addEventListener('click', () => speakText(narrationText));
+      document.getElementById('speechRateSelect').addEventListener('change', (e) => {
+        state.speechRate = Number(e.target.value);
+        saveState();
+      });
+      document.getElementById('btnToggleModuleDone').addEventListener('click', () => {
+        const idx = state.completedModules.indexOf(m.id);
+        if (idx >= 0) {
+          state.completedModules.splice(idx, 1);
+          showToast(`Modul ${m.id} dibatalkan dari daftar selesai.`);
+        } else {
+          state.completedModules.push(m.id);
+          showToast(`Hebat! Modul ${m.id} ditandai selesai.`);
+        }
+        saveState();
+        renderMateri(el);
+      });
+    }
+
+    // 6. VIDEO PEMBELAJARAN
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    function renderVideo(el) {
+      const ytId = extractYouTubeId(state.videoUrl);
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-neonblue">Video Pembelajaran</h2>
+          <p class="text-sm text-slate-300">Masukkan tautan video YouTube pembelajaran (misalnya dari guru atau sumber terpercaya) untuk memutarnya langsung di halaman ini.</p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="videoUrlInput" type="url" value="${state.videoUrl || ''}" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 rounded-xl border border-cyberline bg-[#06101f] px-4 py-2.5 text-sm text-white focus:border-neoncyan focus:outline-none" />
+            <button id="btnLoadVideo" class="btn-primary rounded-xl px-6 py-2.5 text-sm">Muat Video</button>
+          </div>
+
+          <div class="aspect-video w-full overflow-hidden rounded-2xl border border-cyberline bg-[#06101f] flex items-center justify-center">
+            ${ytId ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="Video Pembelajaran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+              : `<div class="text-center p-6 text-slate-400">
+                  <div class="text-4xl mb-2">🎬</div>
+                  <p class="text-sm">Belum ada video dimuat. Tempelkan tautan YouTube valid di atas lalu klik <strong>Muat Video</strong>.</p>
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnLoadVideo').addEventListener('click', () => {
+        const val = document.getElementById('videoUrlInput').value.trim();
+        state.videoUrl = val;
+        saveState();
+        if (val && !extractYouTubeId(val)) {
+          showToast('Tautan YouTube tidak dikenali. Pastikan formatnya benar.');
+        } else {
+          showToast('Video berhasil dimuat.');
+        }
+        renderVideo(el);
+      });
+    }
+
+    // 7. SIMULASI INTERAKTIF (5 TAB)
+    let activeSimTab = 1;
+    let selectedPart = null;
+    let placedParts = {};
+    let netLinks = { pcToSwitch: false, switchToRouter: false };
+
+    function renderSimulasi(el) {
+      el.innerHTML = `
+        <div class="fade-in space-y-5">
+          <div class="flex flex-wrap gap-2">
+            ${[
+              [1, '1. Kenal Komponen'],
+              [2, '2. Rakit Komputer'],
+              [3, '3. Topologi'],
+              [4, '4. Jaringan Sederhana'],
+              [5, '5. IP Address']
+            ].map(([id, label]) => `
+              <button onclick="activeSimTab=${id}; renderSimulasi(document.getElementById('mainContent'));" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border transition ${activeSimTab === id ? 'bg-neoncyan text-[#03101f] border-neoncyan' : 'border-cyberline bg-cybercard text-slate-300 hover:text-white'}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>
+          <div id="simContainer" class="rounded-2xl glow-border bg-cybercard p-5 sm:p-8"></div>
+        </div>
+      `;
+
+      const sc = document.getElementById('simContainer');
+      if (activeSimTab === 1) renderSim1(sc);
+      if (activeSimTab === 2) renderSim2(sc);
+      if (activeSimTab === 3) renderSim3(sc);
+      if (activeSimTab === 4) renderSim4(sc);
+      if (activeSimTab === 5) renderSim5(sc);
+    }
+
+    function renderSim1(sc) {
+      const comps = [
+        { k: 'Motherboard', f: 'Papan sirkuit utama tempat semua komponen terhubung.' },
+        { k: 'Processor (CPU)', f: 'Otak komputer yang memproses semua instruksi dan perhitungan.' },
+        { k: 'RAM', f: 'Memori kerja sementara saat aplikasi berjalan.' },
+        { k: 'SSD / HDD', f: 'Media penyimpanan data dan sistem operasi secara permanen.' },
+        { k: 'VGA Card', f: 'Mengolah grafis dan menampilkan gambar ke monitor.' },
+        { k: 'Power Supply', f: 'Mengubah listrik AC menjadi DC untuk menyuplai daya komponen.' }
+      ];
+      sc.innerHTML = `
+        <h3 class="font-display text-lg font-bold text-neonblue mb-2">Simulasi 1: Mengenal Komponen Komputer</h3>
+        <p class="text-sm text-slate-300 mb-4">Klik salah satu komponen di bawah ini untuk melihat nama dan fungsinya.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+          ${comps.map((c, i) => `
+            <button data-comp="${i}" class="rounded-xl border border-neonblue/40 bg-[#06101f] p-4 text-center hover:border-neoncyan transition">
+              <div class="text-2xl mb-1">🖥️</div>
+              <div class="text-sm font-semibold text-white">${c.k}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div id="sim1Info" class="rounded-xl border border-neoncyan/40 bg-neoncyan/10 p-4 text-sm text-slate-200">
+          Pilih komponen di atas untuk melihat detail fungsinya.
+        </div>
+      `;
+      sc.querySelectorAll('button[data-comp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = comps[Number(btn.getAttribute('data-comp'))];
+          document.getElementById('sim1Info').innerHTML = `<strong class="text-neoncyan">${item.k}:</strong> ${item.f}`;
+        });
+      });
+    }
+
+    function renderSim2(sc) {
+      const parts = ['CPU', 'RAM', 'SSD', 'PSU'];
+      sc.innerHTML = `
+        <h3 class="font-display text-lg font-bold text-neonblue mb-2">Simulasi 2: Merakit Komputer Dasar</h3>
+        <p class="text-sm text-slate-300 mb-4">1) Klik komponen yang ingin dipasang. 2) Klik slot yang sesuai pada motherboard/casing.</p>
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${parts.map(p => `
+            <button onclick="selectedPart='${p}'; renderSim2(document.getElementById('simContainer'));" class="rounded-xl px-4 py-2 text-sm font-bold border ${selectedPart === p ? 'bg-neoncyan text-[#03101f] border-neoncyan' : 'border-neonblue/40 bg-[#06101f] text-white'}">
+              ${placedParts[p] ? '✅ ' : ''}${p}
+            </button>
+          `).join('')}
+          <button onclick="placedParts={}; selectedPart=null; renderSim2(document.getElementById('simContainer'));" class="rounded-xl px-4 py-2 text-xs border border-slate-600 text-slate-300 ml-auto">Reset</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${parts.map(slot => `
+            <button data-slot="${slot}" class="rounded-xl border-2 border-dashed p-5 text-left transition ${placedParts[slot] ? 'border-neoncyan bg-neoncyan/15' : 'border-slate-600 bg-[#06101f] hover:border-neonblue'}">
+              <p class="text-xs text-slate-400">Slot ${slot}</p>
+              <p class="font-bold text-white mt-1">${placedParts[slot] ? `Terpasang: ${slot} ✅` : 'Klik untuk memasang komponen terpilih'}</p>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      sc.querySelectorAll('button[data-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slot = btn.getAttribute('data-slot');
+          if (!selectedPart) {
+            showToast('Pilih komponen terlebih dahulu!');
+            return;
+          }
+          if (selectedPart === slot) {
+            placedParts[slot] = true;
+            selectedPart = null;
+            showToast(`Benar! ${slot} berhasil dipasang pada slot yang sesuai.`);
+          } else {
+            showToast(`Salah! ${selectedPart} tidak cocok dipasang di Slot ${slot}.`);
+          }
+          renderSim2(sc);
+        });
+      });
+    }
+
+    function renderSim3(sc) {
+      sc.innerHTML = `
+        <h3 class="font-display text-lg font-bold text-neonblue mb-2">Simulasi 3: Topologi Jaringan</h3>
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${['Bus', 'Star', 'Ring', 'Mesh', 'Tree'].map(t => `
+            <button data-topo="${t}" class="btn-cyber rounded-lg px-4 py-1.5 text-xs font-semibold text-white">${t}</button>
+          `).join('')}
+        </div>
+        <div id="topoDisplay" class="rounded-xl border border-cyberline bg-[#06101f] p-4 text-sm text-slate-200">
+          Klik salah satu jenis topologi (Bus, Star, Ring, Mesh, Tree) untuk melihat ringkasan kelebihan dan kekurangannya.
+        </div>
+      `;
+      const desc = {
+        Bus: 'Kelebihan: Hemat kabel & mudah diinstal. Kekurangan: Jika kabel utama putus, seluruh jaringan lumpuh.',
+        Star: 'Kelebihan: Paling mudah dikelola & gangguan pada 1 PC tidak memengaruhi PC lain. Kekurangan: Bergantung pada Switch/Hub pusat.',
+        Ring: 'Kelebihan: Aliran data teratur satu arah. Kekurangan: Jika satu titik/kabel putus, komunikasi terganggu.',
+        Mesh: 'Kelebihan: Sangat andal karena punya banyak jalur cadangan. Kekurangan: Biaya kabel dan instalasi sangat mahal.',
+        Tree: 'Kelebihan: Cocok untuk jaringan bertingkat berskala besar. Kekurangan: Kabel cukup kompleks dan bergantung pada node induk.'
+      };
+      sc.querySelectorAll('button[data-topo]').forEach(b => {
+        b.addEventListener('click', () => {
+          const t = b.getAttribute('data-topo');
+          document.getElementById('topoDisplay').innerHTML = `<div class="font-bold text-neoncyan text-base mb-1">Topologi ${t}</div><p>${desc[t]}</p><div class="mt-3">${getModuleSvg('topo')}</div>`;
+        });
+      });
+    }
+
+    function renderSim4(sc) {
+      const ok = netLinks.pcToSwitch && netLinks.switchToRouter;
+      sc.innerHTML = `
+        <h3 class="font-display text-lg font-bold text-neonblue mb-2">Simulasi 4: Membangun Jaringan Sederhana</h3>
+        <p class="text-sm text-slate-300 mb-4">Hubungkan kabel virtual agar PC bisa mengakses Router.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button onclick="netLinks.pcToSwitch=!netLinks.pcToSwitch; renderSim4(document.getElementById('simContainer'));" class="rounded-xl border p-4 text-left ${netLinks.pcToSwitch ? 'border-neoncyan bg-neoncyan/15 text-neoncyan' : 'border-cyberline bg-[#06101f] text-white'}">
+            <div class="font-bold">1. Kabel PC → Switch</div>
+            <div class="text-xs mt-1">${netLinks.pcToSwitch ? 'Terhubung ✅' : 'Belum terhubung (Klik)'}</div>
+          </button>
+          <button onclick="netLinks.switchToRouter=!netLinks.switchToRouter; renderSim4(document.getElementById('simContainer'));" class="rounded-xl border p-4 text-left ${netLinks.switchToRouter ? 'border-neoncyan bg-neoncyan/15 text-neoncyan' : 'border-cyberline bg-[#06101f] text-white'}">
+            <div class="font-bold">2. Kabel Switch → Router</div>
+            <div class="text-xs mt-1">${netLinks.switchToRouter ? 'Terhubung ✅' : 'Belum terhubung (Klik)'}</div>
+          </button>
+        </div>
+        <div class="rounded-xl border ${ok ? 'border-neoncyan bg-neoncyan/10 text-neoncyan' : 'border-amber-400/40 bg-amber-400/10 text-amber-200'} p-4 text-sm font-semibold">
+          ${ok ? '✅ Koneksi Berhasil! PC sudah dapat mengirim paket data ke Router.' : '⚠️ Jaringan belum lengkap. Sambungkan kedua kabel di atas.'}
+        </div>
+      `;
+    }
+
+    function renderSim5(sc) {
+      sc.innerHTML = `
+        <h3 class="font-display text-lg font-bold text-neonblue mb-2">Simulasi 5: Latihan IP Address & Perintah Ping</h3>
+        <p class="text-sm text-slate-300 mb-4">Masukkan konfigurasi IPv4 satu jaringan dengan gateway <strong>192.168.1.1</strong>.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-sm">
+          <div>
+            <label class="text-xs text-slate-400">IP Address</label>
+            <input id="simIp" type="text" value="192.168.1.10" class="w-full mt-1 rounded-xl border border-cyberline bg-[#06101f] px-3 py-2 text-white"/>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Subnet Mask</label>
+            <input id="simMask" type="text" value="255.255.255.0" class="w-full mt-1 rounded-xl border border-cyberline bg-[#06101f] px-3 py-2 text-white"/>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Default Gateway</label>
+            <input id="simGw" type="text" value="192.168.1.1" class="w-full mt-1 rounded-xl border border-cyberline bg-[#06101f] px-3 py-2 text-white"/>
+          </div>
+        </div>
+        <button id="btnTestPing" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Uji Koneksi (ping 192.168.1.1)</button>
+        <pre id="pingResult" class="mt-4 rounded-xl border border-cyberline bg-[#030710] p-4 text-xs text-neoncyan overflow-x-auto">Klik tombol Uji Koneksi untuk menjalankan simulasi ping...</pre>
+      `;
+      document.getElementById('btnTestPing').addEventListener('click', () => {
+        const ip = document.getElementById('simIp').value.trim();
+        const mask = document.getElementById('simMask').value.trim();
+        const gw = document.getElementById('simGw').value.trim();
+        const out = document.getElementById('pingResult');
+        const validIp = ip.startsWith('192.168.1.') && ip !== '192.168.1.1' && ip !== '192.168.1.0' && ip !== '192.168.1.255';
+        if (validIp && mask === '255.255.255.0' && gw === '192.168.1.1') {
+          out.textContent = `Pinging 192.168.1.1 with 32 bytes of data:\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nStatus: BERHASIL TERHUBUNG!`;
+        } else {
+          out.textContent = `Pinging 192.168.1.1 with 32 bytes of data:\nRequest timed out.\nTips: Gunakan IP 192.168.1.2–254, Subnet 255.255.255.0, Gateway 192.168.1.1.`;
+        }
+      });
+    }
+
+    // 8. KUIS INTERAKTIF (20 SOAL A–E)
+    const quizQuestions = [
+      { q: 'Siklus kerja utama komputer yang benar adalah...', opts: ['Input-Output-Process-Storage', 'Input-Process-Output-Storage', 'Output-Input-Process-Storage', 'Storage-Process-Input-Output', 'Process-Input-Output-Storage'], a: 1, exp: 'Komputer bekerja dengan urutan Input → Process → Output → Storage (IPOS).' },
+      { q: 'Komponen fisik komputer yang dapat dilihat dan disentuh disebut...', opts: ['Software', 'Brainware', 'Hardware', 'Malware', 'Freeware'], a: 2, exp: 'Hardware adalah perangkat keras fisik komputer.' },
+      { q: 'Otak komputer yang menjalankan instruksi disebut...', opts: ['RAM', 'CPU', 'SSD', 'PSU', 'ROM'], a: 1, exp: 'CPU (Central Processing Unit) / Processor bertugas memproses seluruh instruksi.' },
+      { q: 'Memori sementara yang isinya hilang saat komputer dimatikan adalah...', opts: ['ROM', 'SSD', 'HDD', 'RAM', 'Flashdisk'], a: 3, exp: 'RAM bersifat volatile (sementara).' },
+      { q: 'Perangkat yang berfungsi mengubah arus listrik AC menjadi DC di PC adalah...', opts: ['VGA', 'Power Supply (PSU)', 'Motherboard', 'Heatsink', 'NIC'], a: 1, exp: 'PSU menyuplai daya DC ke seluruh komponen komputer.' },
+      { q: 'Berikut ini yang termasuk perangkat input adalah...', opts: ['Monitor', 'Printer', 'Speaker', 'Scanner', 'Proyektor'], a: 3, exp: 'Scanner memasukkan data gambar/dokumen fisik ke komputer.' },
+      { q: 'Media penyimpanan yang jauh lebih cepat dari Hard Disk karena tanpa piringan mekanik adalah...', opts: ['CD-ROM', 'Floppy Disk', 'SSD', 'DVD', 'Kaset'], a: 2, exp: 'SSD (Solid State Drive) menggunakan chip flash sehingga jauh lebih cepat.' },
+      { q: 'Manusia yang mengoperasikan komputer disebut...', opts: ['Hardware', 'Software', 'Brainware', 'Firmware', 'Shareware'], a: 2, exp: 'Brainware adalah pengguna komputer.' },
+      { q: 'Sistem operasi open-source yang banyak digunakan pada server adalah...', opts: ['Linux', 'Paint', 'Notepad', 'WinRAR', 'Calculator'], a: 0, exp: 'Linux adalah sistem operasi open-source yang stabil untuk server.' },
+      { q: 'Jaringan komputer yang mencakup satu gedung atau ruang lab sekolah disebut...', opts: ['WAN', 'MAN', 'LAN', 'Internet', 'VPN'], a: 2, exp: 'LAN (Local Area Network) mencakup area lokal.' },
+      { q: 'Topologi yang semua komputernya terhubung ke satu switch/hub pusat adalah...', opts: ['Bus', 'Ring', 'Star', 'Mesh', 'Line'], a: 2, exp: 'Topologi Star menggunakan perangkat pusat seperti switch.' },
+      { q: 'Perangkat jaringan yang menghubungkan dua jaringan berbeda (misal LAN ke Internet) adalah...', opts: ['Hub', 'Router', 'Kabel UTP', 'RJ45', 'Repeater'], a: 1, exp: 'Router melakukan routing antar jaringan yang berbeda.' },
+      { q: 'Konektor standar yang dipasang pada ujung kabel UTP adalah...', opts: ['USB', 'HDMI', 'RJ45', 'VGA', 'SATA'], a: 2, exp: 'RJ45 adalah konektor standar kabel LAN UTP.' },
+      { q: 'Contoh format IP Address versi 4 (IPv4) yang benar adalah...', opts: ['192.168.1.10', '300.168.1.1', '192.168.1', '192.999.0.1', '10.10.10.10.10'], a: 0, exp: 'IPv4 terdiri dari 4 oktet angka antara 0 hingga 255.' },
+      { q: 'Layanan yang memberikan IP Address secara otomatis kepada klien disebut...', opts: ['DNS', 'DHCP', 'HTTP', 'FTP', 'SMTP'], a: 1, exp: 'DHCP (Dynamic Host Configuration Protocol) membagi IP otomatis.' },
+      { q: 'Perintah dasar untuk menguji konektivitas jaringan adalah...', opts: ['copy', 'del', 'ping', 'dir', 'mkdir'], a: 2, exp: 'Perintah ping mengirim paket uji untuk mengecek koneksi.' },
+      { q: 'Urutan pertama (pin 1) pada kabel straight T568B adalah warna...', opts: ['Biru', 'Cokelat', 'Putih-Oranye', 'Hijau', 'Putih-Hijau'], a: 2, exp: 'Standar T568B dimulai dari Putih-Oranye.' },
+      { q: 'Salah satu ciri password yang aman adalah...', opts: ['Menggunakan tanggal lahir', 'Hanya 123456', 'Kombinasi huruf besar, kecil, angka, simbol', 'Sama dengan nama panggilan', 'Hanya 4 karakter'], a: 2, exp: 'Kombinasi karakter membuat password sulit ditebak.' },
+      { q: 'Profesi yang bertugas mengelola dan mengamankan infrastruktur jaringan perusahaan adalah...', opts: ['Desainer Poster', 'Network Administrator', 'Kasir', 'Sopir', 'Koki'], a: 1, exp: 'Network Administrator mengelola jaringan perusahaan.' },
+      { q: 'Layanan yang menerjemahkan nama domain menjadi alamat IP disebut...', opts: ['DNS', 'BIOS', 'RAM', 'PSU', 'UPS'], a: 0, exp: 'DNS (Domain Name System) menerjemahkan nama domain ke IP.' }
+    ];
+
+    let qIdx = 0;
+    let qAnswered = false;
+    let qCorrect = 0;
+    let qWrong = 0;
+
+    function renderKuis(el) {
+      if (qIdx >= quizQuestions.length) {
+        const score = Math.round((qCorrect / quizQuestions.length) * 100);
+        state.quizScore = score;
+        state.quizCorrect = qCorrect;
+        state.quizWrong = qWrong;
+        saveState();
+        const msg = score >= 85 ? 'Luar biasa! Pemahamanmu sangat mantap!' : score >= 70 ? 'Bagus! Terus tingkatkan dengan mencoba simulasi.' : 'Tetap semangat! Ulangi membaca modul lalu coba kuis kembali.';
+        el.innerHTML = `
+          <div class="fade-in rounded-2xl glow-border bg-cybercard p-8 text-center space-y-4">
+            <div class="text-5xl">🎉</div>
+            <h2 class="font-display text-2xl font-bold text-neoncyan">Kuis Selesai!</h2>
+            <p class="font-display text-4xl font-extrabold text-white">${score}</p>
+            <p class="text-sm text-slate-300">Benar: <strong class="text-neoncyan">${qCorrect}</strong> | Salah: <strong class="text-rose-400">${qWrong}</strong></p>
+            <p class="text-sm text-neonblue font-medium">${msg}</p>
+            <div class="pt-3 flex justify-center gap-3">
+              <button onclick="qIdx=0; qCorrect=0; qWrong=0; qAnswered=false; renderKuis(document.getElementById('mainContent'));" class="btn-cyber rounded-xl px-5 py-2.5 text-sm text-white">Ulangi Kuis</button>
+              <button onclick="navigateTo('hasil')" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Lihat Hasil Belajar</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[qIdx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span class="font-bold text-neonblue">SOAL ${qIdx + 1} / ${quizQuestions.length}</span>
+            <span>Benar: <strong class="text-neoncyan">${qCorrect}</strong> | Salah: <strong class="text-rose-400">${qWrong}</strong></span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed">${item.q}</h3>
+          <div class="space-y-2.5" id="quizOpts">
+            ${item.opts.map((opt, i) => `
+              <button data-opt="${i}" class="w-full rounded-xl border border-cyberline bg-[#06101f] px-4 py-3 text-left text-sm text-slate-200 hover:border-neonblue transition flex gap-3">
+                <span class="font-bold text-neoncyan">${letters[i]}.</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback" class="hidden rounded-xl p-4 text-sm"></div>
+          <div class="flex justify-end">
+            <button id="btnNextQ" class="btn-primary hidden rounded-xl px-6 py-2.5 text-sm">Soal Berikutnya →</button>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('button[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (qAnswered) return;
+          qAnswered = true;
+          const chosen = Number(btn.getAttribute('data-opt'));
+          const fb = document.getElementById('quizFeedback');
+          fb.classList.remove('hidden');
+          if (chosen === item.a) {
+            qCorrect++;
+            btn.className = 'w-full rounded-xl border border-neoncyan bg-neoncyan/20 px-4 py-3 text-left text-sm text-white flex gap-3';
+            fb.className = 'rounded-xl border border-neoncyan/50 bg-neoncyan/10 p-4 text-sm text-neoncyan';
+            fb.innerHTML = `<strong>✅ Jawaban Benar!</strong> ${item.exp}`;
+          } else {
+            qWrong++;
+            btn.className = 'w-full rounded-xl border border-rose-500 bg-rose-500/20 px-4 py-3 text-left text-sm text-white flex gap-3';
+            fb.className = 'rounded-xl border border-rose-500/50 bg-rose-500/10 p-4 text-sm text-rose-200';
+            fb.innerHTML = `<strong>❌ Kurang Tepat.</strong> Jawaban benar adalah <strong>${letters[item.a]}</strong>. ${item.exp}`;
+          }
+          document.getElementById('btnNextQ').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('btnNextQ').addEventListener('click', () => {
+        qIdx++;
+        qAnswered = false;
+        renderKuis(el);
+      });
+    }
+
+    // 9. EVALUASI AKHIR (30 SOAL: 10 MUDAH, 10 SEDANG, 10 SULIT)
+    const evalQuestions = [
+      // 10 Mudah (dari pool konsep dasar)
+      ...quizQuestions.slice(0, 10),
+      // 10 Sedang
+      ...quizQuestions.slice(10, 20),
+      // 10 Sulit
+      { q: '[Sulit] Subnet mask 255.255.255.0 dalam notasi CIDR ditulis sebagai...', opts: ['/8', '/16', '/24', '/30', '/32'], a: 2 },
+      { q: '[Sulit] Jika satu PC memiliki IP 192.168.1.5/24, maka alamat network-nya adalah...', opts: ['192.168.1.0', '192.168.1.1', '192.168.1.255', '192.168.0.0', '192.168.1.5'], a: 0 },
+      { q: '[Sulit] Jenis kabel yang digunakan untuk menghubungkan PC ke Switch adalah...', opts: ['Cross-over', 'Straight-through', 'Rollover', 'Coaxial', 'HDMI'], a: 1 },
+      { q: '[Sulit] Saat melakukan troubleshooting "Request timed out" pada ping gateway, langkah pertama adalah...', opts: ['Ganti monitor', 'Cek kabel LAN dan konfigurasi IP', 'Hapus antivirus', 'Ganti casing', 'Restart printer'], a: 1 },
+      { q: '[Sulit] Serangan penipuan untuk mencuri password melalui situs/email palsu disebut...', opts: ['Backup', 'Phishing', 'Formatting', 'Rendering', 'Compiling'], a: 1 },
+      { q: '[Sulit] Topologi yang menggabungkan beberapa topologi Star secara hierarkis adalah...', opts: ['Ring', 'Bus', 'Tree', 'Point-to-Point', 'Linear'], a: 2 },
+      { q: '[Sulit] Perangkat layer-2 yang meneruskan frame berdasarkan tabel MAC Address adalah...', opts: ['Hub', 'Switch', 'Modem', 'PSU', 'Keyboard'], a: 1 },
+      { q: '[Sulit] Memori permanen di motherboard yang menyimpan BIOS/UEFI adalah...', opts: ['RAM', 'ROM', 'Cache L1', 'Register', 'USB'], a: 1 },
+      { q: '[Sulit] Jumlah pin pada konektor RJ45 yang digunakan pada kabel UTP adalah...', opts: ['4 pin', '6 pin', '8 pin', '12 pin', '16 pin'], a: 2 },
+      { q: '[Sulit] Jaringan komputer privat di dalam satu organisasi sekolah/perusahaan disebut...', opts: ['Internet', 'Intranet', 'Publik Cloud', 'Bluetooth', 'Infrared'], a: 1 }
+    ];
+
+    function renderEvaluasi(el) {
+      el.innerHTML = `
+        <div class="fade-in space-y-5">
+          <div class="rounded-2xl glow-border bg-cybercard p-6 space-y-2">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-neonblue">Evaluasi Akhir (30 Soal)</h2>
+            <p class="text-sm text-slate-300">Terdiri dari 10 soal mudah, 10 sedang, dan 10 sulit. Rumus nilai: <strong>(Jumlah Benar / 30) × 100</strong>.</p>
+          </div>
+          <form id="evalForm" class="space-y-4">
+            ${evalQuestions.map((item, idx) => `
+              <div class="rounded-xl border border-cyberline bg-cybercard p-4 space-y-2">
+                <p class="text-sm font-semibold text-white">${idx + 1}. ${item.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                  ${item.opts.map((opt, oIdx) => `
+                    <label class="flex items-center gap-2 rounded-lg border border-cyberline/70 bg-[#06101f] px-3 py-2 cursor-pointer hover:border-neoncyan">
+                      <input type="radio" name="eq_${idx}" value="${oIdx}" class="accent-cyan-400" />
+                      <span class="text-slate-200">${['A','B','C','D','E'][oIdx]}. ${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+            <button type="submit" class="btn-primary w-full rounded-xl py-3.5 text-sm sm:text-base">
+              Selesai & Hitung Nilai Evaluasi
+            </button>
+          </form>
+        </div>
+      `;
+
+      document.getElementById('evalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let correct = 0;
+        evalQuestions.forEach((item, idx) => {
+          const checked = document.querySelector(`input[name="eq_${idx}"]:checked`);
+          if (checked && Number(checked.value) === item.a) correct++;
+        });
+        const score = Math.round((correct / 30) * 100);
+        state.evalScore = score;
+        state.evalCorrect = correct;
+        state.evalWrong = 30 - correct;
+        saveState();
+        showToast(`Evaluasi selesai! Nilai kamu: ${score}`);
+        navigateTo('hasil');
+      });
+    }
+
+    // 10. HASIL BELAJAR & SERTIFIKAT DIGITAL
+    function getCategory(score) {
+      if (score === null) return '-';
+      if (score >= 90) return 'Sangat Baik';
+      if (score >= 80) return 'Baik';
+      if (score >= 70) return 'Cukup';
+      return 'Perlu Belajar Kembali';
+    }
+
+    function renderHasil(el) {
+      const pct = Math.round((state.completedModules.length / 12) * 100);
+      const evalCat = getCategory(state.evalScore);
+      el.innerHTML = `
+        <div class="fade-in space-y-6">
+          <!-- Input Identitas Siswa -->
+          <div class="no-print rounded-2xl glow-border bg-cybercard p-5 flex flex-col sm:flex-row gap-3 items-end">
+            <div class="flex-1 w-full">
+              <label class="text-xs text-slate-400">Nama Siswa</label>
+              <input id="inpStudentName" type="text" value="${state.studentName}" class="w-full mt-1 rounded-xl border border-cyberline bg-[#06101f] px-3 py-2 text-sm text-white"/>
+            </div>
+            <div class="w-full sm:w-44">
+              <label class="text-xs text-slate-400">Kelas</label>
+              <input id="inpStudentClass" type="text" value="${state.studentClass}" class="w-full mt-1 rounded-xl border border-cyberline bg-[#06101f] px-3 py-2 text-sm text-white"/>
+            </div>
+            <button id="btnSaveStudent" class="btn-primary w-full sm:w-auto rounded-xl px-5 py-2.5 text-sm">Simpan</button>
+          </div>
+
+          <!-- Kartu Laporan & Sertifikat -->
+          <div class="print-card rounded-2xl glow-border bg-cybercard p-6 sm:p-8 space-y-6">
+            <div class="text-center border-b border-cyberline pb-4">
+              <p class="text-xs font-bold tracking-widest text-neoncyan uppercase">Sertifikat & Laporan Hasil Belajar</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">CYBER LEARNING</h2>
+              <p class="text-xs text-slate-400">SMK Perintis Adiluhur • Informatika Kelas X – Fase E</p>
+            </div>
+
+            <div class="text-center space-y-1">
+              <p class="text-sm text-slate-400">Diberikan kepada:</p>
+              <p class="font-display text-xl sm:text-2xl font-bold text-neonblue">${state.studentName}</p>
+              <p class="text-sm text-slate-300">Kelas: <strong>${state.studentClass}</strong></p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+                <p class="text-xs text-slate-400">Ketuntasan Modul</p>
+                <p class="font-display text-xl font-bold text-neoncyan">${pct}%</p>
+              </div>
+              <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+                <p class="text-xs text-slate-400">Nilai Kuis</p>
+                <p class="font-display text-xl font-bold text-white">${state.quizScore !== null ? state.quizScore : '-'}</p>
+              </div>
+              <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+                <p class="text-xs text-slate-400">Nilai Evaluasi</p>
+                <p class="font-display text-xl font-bold text-neonblue">${state.evalScore !== null ? state.evalScore : '-'}</p>
+              </div>
+              <div class="rounded-xl border border-cyberline bg-[#06101f] p-3">
+                <p class="text-xs text-slate-400">Kategori</p>
+                <p class="text-sm font-bold text-neoncyan mt-1">${evalCat}</p>
+              </div>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-300 text-center">
+              Evaluasi Akhir — Benar: <strong>${state.evalCorrect}</strong> | Salah: <strong>${state.evalWrong}</strong>
+            </div>
+
+            <div class="pt-4 border-t border-cyberline flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+              <p>Teruslah belajar dan berkarya di bidang Teknologi Informasi!</p>
+              <div class="text-center">
+                <p>Guru Mata Pelajaran</p>
+                <p class="font-bold text-white mt-6">AGUS MUHLISIN</p>
+                <p>SMK Perintis Adiluhur</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-print flex flex-wrap gap-3 justify-end">
+            <button onclick="window.print()" class="btn-primary rounded-xl px-6 py-2.5 text-sm">🖨️ Cetak Hasil Belajar / Sertifikat</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnSaveStudent').addEventListener('click', () => {
+        state.studentName = document.getElementById('inpStudentName').value.trim() || 'Peserta Didik';
+        state.studentClass = document.getElementById('inpStudentClass').value.trim() || 'X SMK';
+        saveState();
+        showToast('Identitas siswa berhasil disimpan.');
+        renderHasil(el);
+      });
+    }
+
+    // 11. PROFIL GURU
+    function renderProfil(el) {
+      el.innerHTML = `
+        <div class="fade-in rounded-2xl glow-border bg-cybercard p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+          <div class="w-28 h-28 shrink-0 rounded-full border-2 border-neoncyan bg-gradient-to-br from-neonblue/30 to-neoncyan/20 flex items-center justify-center text-5xl">
+            👨‍🏫
+          </div>
+          <div class="space-y-2 text-center md:text-left">
+            <span class="inline-block rounded-full border border-neoncyan/40 bg-neoncyan/10 px-3 py-1 text-xs font-semibold text-neoncyan">Pengembang & Guru Pengampu</span>
+            <h2 class="font-display text-2xl font-bold text-white">Agus Muhlisin</h2>
+            <p class="text-sm text-neonblue font-semibold">SMK Perintis Adiluhur</p>
+            <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+              Guru Informatika Kelas X (Fase E) Kurikulum Merdeka yang berkomitmen menghadirkan pembelajaran digital interaktif, modern, dan mudah dipahami bagi peserta didik SMK.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // INISIALISASI EVENT & STARTUP
+    // =========================================================
+    document.getElementById('btnStartLearning').addEventListener('click', () => {
+      document.getElementById('splashScreen').classList.add('hidden');
+      showToast('Selamat belajar di CYBER LEARNING!');
+    });
+    document.getElementById('btnSplashSound').addEventListener('click', () => {
+      state.soundEnabled = true;
+      saveState();
+      updateSoundButtons();
+      speakText('Selamat datang di Cyber Learning, Media Pembelajaran Interaktif Informatika SMK Perintis Adiluhur.');
+    });
+    document.getElementById('btnShowSplash').addEventListener('click', () => {
+      document.getElementById('splashScreen').classList.remove('hidden');
+    });
+    document.getElementById('btnGlobalSound').addEventListener('click', toggleGlobalSound);
+    document.getElementById('btnSidebarVoiceToggle').addEventListener('click', toggleGlobalSound);
+    document.getElementById('btnOpenSidebar').addEventListener('click', openMobileSidebar);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    // Boot
+    renderSidebar();
+    updateSoundButtons();
+    renderSection(state.activeSection || 'beranda');
+  </script>
+</body>
+</html>
